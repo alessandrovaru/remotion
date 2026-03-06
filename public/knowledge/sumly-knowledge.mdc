@@ -1,0 +1,64 @@
+# Sumly Brand Identity & Knowledge Base
+
+## 🎨 Brand Identity
+
+### Core Brand Information
+- **Brand Name**: SUMLY
+- **Main Concept**: A unique and powerful tool for generating personalized knowledge using artificial intelligence
+- **Purpose**: Give more value to knowledge
+- **Differentiation**: First AI created to offer knowledge from others, made specifically for the user
+- **Application Example**: Converts favorite podcasts into personalized content for users
+
+### Typography
+- **Primary Font**: Nunito Sans
+- **Secondary Font**: Roboto Regular
+
+### Brand Colors
+- **Primary Color**: RGB(24, 59, 68) / Hex: `#245968`
+- **Accent Color**: RGB(45, 213, 170) / Hex: `#2DD5AA`
+
+## 🚀 Company Overview
+
+### Vision
+Sumly.ai is a subscription-based service that offers AI-generated podcast notes and summaries. The primary goal is to help users stay updated with their favorite podcasts and discover new content without the need to listen to entire episodes.
+
+### Key Features
+- **AI-Generated Notes and Summaries**: Content is delivered directly to the user's inbox, typically within 24 hours after a new episode is released
+- **High-Quality Content**: Notes and summaries are created with AI technology and reviewed by humans to ensure accuracy and quality
+- **Subscription Model**: Offers a 7-day free trial, after which a monthly subscription fee applies
+- **Expansion Plans**: Planning to add more podcasts in the future
+
+### Current Podcast Coverage
+Currently, the service summarizes the following podcasts:
+- "Huberman Lab"
+- "Lex Fridman Podcast"
+- "The Tim Ferriss Show"
+- "The Knowledge Project with Shane Parrish"
+- "Deep Questions with Cal Newport"
+
+## 🔧 Technical Architecture
+
+### External API Integration
+Sumly integrates with **Podscan.fm API v1.0.0** to access podcast data and transcripts. Key details:
+- Uses Bearer token authentication
+- Rate limits vary by plan (100-5000 requests/day)
+- Supports advanced search with boolean operators
+- Provides episode transcripts and metadata
+
+### Database Schema
+The application uses PostgreSQL with Supabase and includes the following main tables:
+
+- **`episodes`**: Stores episode data, transcripts, metadata, and processing status
+- **`summaries`**: Stores AI-generated summaries with metadata about model used
+- **`personalized_summaries`**: Stores user-specific personalized versions of summaries
+- **`podscan_podcasts`**: Stores podcast information synced from Podscan API
+- **`podscan_lists`**: Manages lists/collections of podcasts
+- **`profiles`**: User profile and subscription information
+
+### Key Technical Concepts
+- Episode processing includes transcript extraction, speaker identification, and summary generation
+- Personalization allows for user-specific content adaptation
+- Webhook support for real-time updates from external sources
+
+---
+

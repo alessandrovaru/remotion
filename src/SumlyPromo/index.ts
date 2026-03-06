@@ -1,0 +1,1 @@
+export { SumlyPromo } from "./SumlyPromo";
